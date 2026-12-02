@@ -1,5 +1,5 @@
 # UFP0007-M01153063
-Campus Device Monitor (Entry 1)
+Campus Device Monitor (Entry 2)
 
 Uses:
 register and manage campus devices
@@ -14,5 +14,8 @@ alerts that are based on severity
 maybe maintenance history? (if I have time?)
 
 dev status:
-5% completed
-still bare bones
+10% completed
+abit of progress with classes and stuff
+added a device class along with a computer child class
+I'll probably work on implementing printer next
+
