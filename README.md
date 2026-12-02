@@ -1,5 +1,5 @@
 # UFP0007-M01153063
-Campus Device Monitor (Entry 2)
+Campus Device Monitor (Entry 5)
 
 Uses:
 register and manage campus devices
@@ -14,7 +14,6 @@ alerts that are based on severity
 maybe maintenance history? (if I have time?)
 
 dev status:
-15% completed
-added temperature sensor subclass 
-Will probably do some refining then work monitoring methods
+20% completed
+added alertchecking + reconfigured classes to accomodate it
 

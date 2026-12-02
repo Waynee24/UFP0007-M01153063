@@ -1,12 +1,12 @@
-from device_classes import device, sensor
+from device_classes import device, sensor, computer, printer
 
 print("CAMPUS DEVICE MONITOR")
 
-s1 = sensor("S001", "Temperature Sensor", "Library", True, 25)
+pc2 = computer("S001", "Pc machine thing", "Lab B", True, 95, 98)
+pr2 = printer("S001", "Printer thingy", "Lab B", True, 9, 20)
+s3 = sensor("S001", "Themometer", "Lab B", True, 95)
 
-print("Sensor INFORMATION")
-print("Device ID:", s1.device_id)
-print("Name:", s1.name) 
-print("Location:", s1.location)
-print("Connection:", s1.connection)
-print("Temperature:", s1.temperature, "°C")
+print("Computer Alert")
+print(pc2.alertcheck())
+print(pr2.alertcheck())
+print(s3.alertcheck())
