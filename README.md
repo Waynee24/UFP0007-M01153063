@@ -14,8 +14,7 @@ alerts that are based on severity
 maybe maintenance history? (if I have time?)
 
 dev status:
-10% completed
-abit of progress with classes and stuff
-added a device class along with a computer child class
-I'll probably work on implementing printer next
+15% completed
+added temperature sensor subclass 
+Will probably do some refining then work monitoring methods
 
