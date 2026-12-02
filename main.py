@@ -1,0 +1,1 @@
+print("CAMPUS DEVICE MONITOR")
