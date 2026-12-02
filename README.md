@@ -1,5 +1,5 @@
 # UFP0007-M01153063
-Campus Device Monitor (Entry 5)
+Campus Device Monitor (Entry 6)
 
 Uses:
 register and manage campus devices
@@ -14,6 +14,6 @@ alerts that are based on severity
 maybe maintenance history? (if I have time?)
 
 dev status:
-20% completed
-added alertchecking + reconfigured classes to accomodate it
+30% complete (PS I'm randomly assigning values here to make it look cool... Don't worry if you see it jump up randomly)
+added polymorphism
 
