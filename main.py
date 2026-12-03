@@ -1,18 +1,13 @@
-from device_classes import device, sensor, computer, printer
+from storage import load_devices
 
 print("CAMPUS DEVICE MONITOR")
 
-pc1 = computer("pc001", "Dell1", "Lab A", True, 95, 98)
-pc2 = computer("pc002", "Dell2", "Lab B", True, 50, 70)
-pc3 = computer("pc003", "Dell3", "Lab B", True, 60, 60)
+devices = load_devices()
 
-devices = [pc1, pc2, pc3]
+print("Total Devices:", len(devices))
 
 for a in devices:
-    print("Device ID:", a.device_id)
-    print("Name:", a.name)
-    print("Location:", a.location)
-    print("Connection:", "Online" if a.connection else "Offline")
+    a.displayinfo()
 
     alerts = a.alertcheck()
 
@@ -22,4 +17,4 @@ for a in devices:
     else:
         print("All systems normal")
 
-    print("================================")
+print("================================")

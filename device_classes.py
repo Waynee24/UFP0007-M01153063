@@ -5,6 +5,13 @@ class device:
         self.location = location
         self.connection = connection
 
+    def displayinfo(self):
+        print("\n================================")
+        print("Device ID:", self.device_id)
+        print("Name:", self.name)
+        print("Location:", self.location)
+        print("Connection:", "Online" if self.connection else "Offline")
+
     def alertcheck(self):
         alerts = []
 
@@ -18,6 +25,12 @@ class computer(device):
         super().__init__(device_id, name, location, connection)
         self.cpuusage = cpu_usage
         self.cputemp = cpu_temperature
+
+    def displayinfo(self):
+        super().displayinfo()
+        print("Type: Computer")
+        print("CPU Usage:", self.cpuusage, "%")
+        print("CPU Temperature:", self.cputemp, "°C")
 
     def alertcheck(self):
         alerts = super().alertcheck()
@@ -37,6 +50,12 @@ class printer(device):
         self.paper = paper
         self.ink = ink
 
+    def displayinfo(self):
+        super().displayinfo()
+        print("Type: Printer")
+        print("Paper Remaining:", self.paper, "sheets")
+        print("Ink Level:", self.ink, "%")
+
     def alertcheck(self):
         alerts = super().alertcheck()
 
@@ -53,6 +72,11 @@ class sensor(device):
     def __init__(self, device_id, name, location, connection, temperature):
         super().__init__(device_id, name, location, connection)
         self.temperature = temperature
+
+    def display_info(self):
+        super().displayinfo()
+        print("Type: Temperature Sensor")
+        print("Room Temperature:", self.temperature, "°C")
 
     def alertcheck(self):
         alerts = super().alertcheck()
