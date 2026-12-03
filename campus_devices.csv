@@ -1,1 +1,19 @@
 device_id,name,type,location,temperature,usage,paper,ink,connection
+pc01,Dell OptiPlex 3050,computer,Lab A,76,90,,,True
+pc02,HP ProDesk 600 G4,computer,Lab A,69,86,,,True
+pc03,Dell OptiPlex 7050,computer,Lab B,50,75,,,False
+pc04,HP ProDesk 400 G6,computer,Lab B,64,85,,,False
+pc05,HP ProDesk 400 G5,computer,Library,74,89,,,True
+pc06,HP EliteDesk 800 G3,computer,Library,49,62,,,True
+pc07,Dell OptiPlex 3060,computer,Reception,56,75,,,True
+pc08,Dell OptiPlex 7050,computer,Faculty Room,65,78,,,True
+pr01,HP LaserJet Enterprise M507dn,printer,Lab A,,,24,48,True
+pr02,HP LaserJet Enterprise M507dn,printer,Lab B,,,43,59,True
+pr03,HL-L6400DW,printer,Library,,,5,12,True
+pr04,Canon imageRUNNER ADVANCE DX C5840i,printer,Reception,,,7,20,False
+pr05,Canon imageRUNNER ADVANCE DX C5840i,printer,Faculty Room,,,45,62,False
+s01,Monnit PoE Temperature Sensor,sensor,Lab A,35,,,,True
+s02,Monnit PoE Temperature Sensor,sensor,Lab B,23,,,,True
+s03,Monnit ALTA Wireless Temperature Sensor,sensor,Library,21,,,,True
+s04,Monnit ALTA Wireless Temperature Sensor,sensor,Reception,22,,,,True
+s05,Monnit ALTA Wireless Temperature Sensor,sensor,Faculty Room,20,,,,True

@@ -11,8 +11,8 @@ class device:
         if not self.connection:
             alerts.append("Device is offline")
 
-        return alerts
-
+        return alerts    
+   
 class computer(device):
     def __init__(self, device_id, name, location, connection, cpu_usage, cpu_temperature):
         super().__init__(device_id, name, location, connection)
