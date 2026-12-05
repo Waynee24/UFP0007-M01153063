@@ -17,12 +17,12 @@ def display_devices(device_type="all"):
             else:
                 print("All systems normal")
 
-    print("================================")
+    print("-------------------------------")
 
 def display_alerts():
     alert_count = 0
 
-    print("\n========== [ACTIVE ALERTS] ==========")
+    print("\n-------------- [ACTIVE ALERTS] --------------")
 
     for a in devices:
         alerts = a.alertcheck()
@@ -36,7 +36,7 @@ def display_alerts():
                 print("WARNING:", alert)
                 alert_count += 1
 
-    print("\n================================")
+    print("\n--------------------------")
     print("Total Active Alerts:", alert_count)
 
     if alert_count == 0:
@@ -69,7 +69,7 @@ def search_device():
         print("Device not found.")
 
 def add_device():
-    print("\n========== [ADD DEVICE] ==========")
+    print("\n-------------- [ADD DEVICE] --------------")
 
     print("[1] Computer")
     print("[2] Printer")
@@ -125,10 +125,31 @@ def add_device():
 
     print("\nDevice added successfully.")
 
+def remove_device():
+    print("\n--------------REMOVE DEVICE --------------")
+
+    device_id = input("Enter Device ID: ").strip()
+
+    a = find_device(device_id)
+
+    if a is not None:
+        a.displayinfo()
+
+        confirm = input("\nAre you sure you want to remove this device? (Y/N): ")
+
+        if confirm.lower() == "y":
+            devices.remove(a)
+            print("\nDevice removed successfully.")
+        else:
+            print("\nRemoval cancelled.")
+
+    else:
+        print("Device not found.")
+
 while True:
-    print("\n================================")
+    print("\n----------------------------------")
     print("[CAMPUS DEVICE MONITOR]")
-    print("================================")
+    print("----------------------------------")
     print("Total Devices:", len(devices))
 
     print("\n[1] Display all devices")
@@ -138,42 +159,47 @@ while True:
     print("[5] Display active alerts")
     print("[6] Search for a device")
     print("[7] Add a device")
+    print("[8] Remove a device")
     print("[0] Exit")
 
     choice = input("\n Enter your option: ")
 
     if choice == "1":
        display_devices("all")
-       input("\nPress Enter to return to the main menu.")
+       input("\nPress Enter to return to the main menu...")
 
     elif choice == "2":
         display_devices("computer")
-        input("\nPress Enter to return to the main menu.")
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "3":
         display_devices("printer")
-        input("\nPress Enter to return to the main menu.")
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "4":
         display_devices("sensor")
-        input("\nPress Enter to return to the main menu.")
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "5":
         display_alerts()
-        input("\nPress Enter to return to the main menu.")
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "6":
         search_device()
-        input("\nPress Enter to return to the main menu.")
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "7":
         add_device()
         input("\nPress Enter to return to the main menu...")
 
+    elif choice == "8":
+        remove_device()
+        input("\nPress Enter to return to the main menu...")
+
     elif choice == "0":
-        print("Exiting Campus Device Monitor.")
+        print("Exiting Campus Device Monitor...")
         break
 
     else:
-        print("Invalid choice. Please try again.")
+        print("Invalid choice. Please try again...")
 
