@@ -1,19 +1,21 @@
 from storage import load_devices
+from device_classes import computer, printer, sensor
 
 devices = load_devices()
 
 
-def display_devices():
+def display_devices(device_type="all"):
     for d in devices:
-        d.displayinfo()
+        if device_type == "all" or d.device_type == device_type:
+            d.displayinfo()
 
-        alerts = d.alertcheck()
+            alerts = d.alertcheck()
 
-        if alerts:
-            for alert in alerts:
-                print("WARNING:", alert)
-        else:
-            print("All systems normal")
+            if alerts:
+                for alert in alerts:
+                    print("WARNING:", alert)
+            else:
+                print("All systems normal")
 
     print("================================")
 
@@ -24,14 +26,28 @@ while True:
     print("Total Devices:", len(devices))
 
     print("\n[1] Display all devices")
+    print("[2] Display computers")
+    print("[3] Display printers")
+    print("[4] Display temperature sensors")
     print("[0] Exit")
 
-    choice = input("\n Enter your choice: ")
+    choice = input("\n Enter your option: ")
 
     if choice == "1":
-       display_devices()
+       display_devices("all")
        input("\nPress Enter to return to the main menu.")
-       print("\n" * 10)
+
+    elif choice == "2":
+        display_devices("computer")
+        input("\nPress Enter to return to the main menu.")
+
+    elif choice == "3":
+        display_devices("printer")
+        input("\nPress Enter to return to the main menu.")
+
+    elif choice == "4":
+        display_devices("sensor")
+        input("\nPress Enter to return to the main menu.")
 
     elif choice == "0":
         print("Exiting Campus Device Monitor.")

@@ -25,6 +25,7 @@ class computer(device):
         super().__init__(device_id, name, location, connection)
         self.cpuusage = cpu_usage
         self.cputemp = cpu_temperature
+        self.device_type = "computer"
 
     def displayinfo(self):
         super().displayinfo()
@@ -60,6 +61,7 @@ class printer(device):
         super().__init__(device_id, name, location, connection)
         self.paper = paper
         self.ink = ink
+        self.device_type = "printer"
 
     def displayinfo(self):
         super().displayinfo()
@@ -94,6 +96,7 @@ class sensor(device):
     def __init__(self, device_id, name, location, connection, temperature):
         super().__init__(device_id, name, location, connection)
         self.temperature = temperature
+        self.device_type = "sensor"
 
     def display_info(self):
         super().displayinfo()
