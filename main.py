@@ -42,6 +42,32 @@ def display_alerts():
     if alert_count == 0:
         print("All systems normal")
 
+def find_device(device_id):
+    for a in devices:
+        if a.device_id.lower() == device_id.lower():
+            return a
+
+    return None
+
+def search_device():
+    device_id = input("\nEnter Device ID: ").strip()
+
+    d = find_device(device_id)
+
+    if d is not None:
+        d.displayinfo()
+
+        alerts = d.alertcheck()
+
+        if alerts:
+            for alert in alerts:
+                print("WARNING:", alert)
+        else:
+            print("All systems normal")
+
+    else:
+        print("Device not found.")
+
 while True:
     print("\n================================")
     print("CAMPUS DEVICE MONITOR")
@@ -53,6 +79,7 @@ while True:
     print("[3] Display printers")
     print("[4] Display temperature sensors")
     print("[5] Display active alerts")
+    print("[6] Search for a device")
     print("[0] Exit")
 
     choice = input("\n Enter your option: ")
@@ -75,7 +102,11 @@ while True:
 
     elif choice == "5":
         display_alerts()
-        input("\nPress Enter to return to the main menu...")
+        input("\nPress Enter to return to the main menu.")
+
+    elif choice == "6":
+        search_device()
+        input("\nPress Enter to return to the main menu.")
 
     elif choice == "0":
         print("Exiting Campus Device Monitor.")
