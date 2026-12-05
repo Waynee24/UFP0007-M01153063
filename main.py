@@ -22,7 +22,7 @@ def display_devices(device_type="all"):
 def display_alerts():
     alert_count = 0
 
-    print("\n========== ACTIVE ALERTS ==========")
+    print("\n========== [ACTIVE ALERTS] ==========")
 
     for a in devices:
         alerts = a.alertcheck()
@@ -68,9 +68,66 @@ def search_device():
     else:
         print("Device not found.")
 
+def add_device():
+    print("\n========== [ADD DEVICE] ==========")
+
+    print("[1] Computer")
+    print("[2] Printer")
+    print("[3] Temperature Sensor")
+
+    device_type = input("Select device type: ")
+
+    if device_type not in ["1", "2", "3"]:
+        print("Invalid device type.")
+        return
+
+    device_id = input("Device ID: ").strip()
+
+    if device_id == "":
+        print("Device ID cannot be empty.")
+        return
+
+    if find_device(device_id) is not None:
+        print("Device ID already exists.")
+        return
+
+    name = input("Device Name: ")
+    location = input("Location: ")
+
+    connection = True
+
+    try:
+        if device_type == "1":
+            usage = int(input("CPU Usage (%): "))
+            temperature = int(input("CPU Temperature (°C): "))
+
+            b = computer(device_id, name, location,
+                         connection, usage, temperature)
+
+        elif device_type == "2":
+            paper = int(input("Paper Remaining: "))
+            ink = int(input("Ink Level (%): "))
+
+            b = printer(device_id, name, location,
+                        connection, paper, ink)
+
+        elif device_type == "3":
+            temperature = int(input("Room Temperature (°C): "))
+
+            b = sensor(device_id, name, location,
+                       connection, temperature)
+
+    except ValueError:
+        print("Invalid value.")
+        return
+
+    devices.append(b)
+
+    print("\nDevice added successfully.")
+
 while True:
     print("\n================================")
-    print("CAMPUS DEVICE MONITOR")
+    print("[CAMPUS DEVICE MONITOR]")
     print("================================")
     print("Total Devices:", len(devices))
 
@@ -80,6 +137,7 @@ while True:
     print("[4] Display temperature sensors")
     print("[5] Display active alerts")
     print("[6] Search for a device")
+    print("[7] Add a device")
     print("[0] Exit")
 
     choice = input("\n Enter your option: ")
@@ -107,6 +165,10 @@ while True:
     elif choice == "6":
         search_device()
         input("\nPress Enter to return to the main menu.")
+
+    elif choice == "7":
+        add_device()
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "0":
         print("Exiting Campus Device Monitor.")

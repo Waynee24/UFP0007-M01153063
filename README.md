@@ -14,6 +14,6 @@ alerts that are based on severity
 maybe maintenance history? (if I have time?)
 
 dev status:
-80% complete 
-expanded on menu (search device through id)
+85% complete 
+adding in your own device 
 
