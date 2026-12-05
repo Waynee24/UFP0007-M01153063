@@ -1,5 +1,5 @@
 # UFP0007-M01153063
-Campus Device Monitor (Entry 8)
+Campus Device Monitor (Entry 9)
 
 Uses:
 register and manage campus devices
@@ -14,6 +14,6 @@ alerts that are based on severity
 maybe maintenance history? (if I have time?)
 
 dev status:
-50% complete 
-load + displayed from csv file to main
+60% complete 
+framework for menu (display all devices + exit program)
 

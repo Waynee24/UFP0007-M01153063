@@ -44,6 +44,17 @@ class computer(device):
 
         return alerts
 
+    def displayinfo(self):
+        super().displayinfo()
+        print("Type: Computer")
+
+        if self.connection:
+            print("CPU Usage:", self.cpuusage, "%")
+            print("CPU Temperature:", self.cputemp, "°C")
+        else:
+            print("CPU Usage: [Unavailable]")
+            print("CPU Temperature: [Unavailable]")
+
 class printer(device):
     def __init__(self, device_id, name, location, connection, paper, ink):
         super().__init__(device_id, name, location, connection)
@@ -68,6 +79,17 @@ class printer(device):
 
         return alerts        
 
+    def displayinfo(self):
+        super().displayinfo()
+        print("Type: Printer")
+
+        if self.connection:
+            print("Paper Remaining:", self.paper, "sheets")
+            print("Ink/Toner Level:", self.ink, "%")
+        else:
+            print("Paper Remaining: [Unavailable]")
+            print("Ink Level: [Unavailable]")
+
 class sensor(device):
     def __init__(self, device_id, name, location, connection, temperature):
         super().__init__(device_id, name, location, connection)
@@ -85,4 +107,13 @@ class sensor(device):
             if self.temperature >= 40:
                 alerts.append("High Temperature")
 
-            return alerts    
+            return alerts
+
+    def displayinfo(self):
+        super().displayinfo()
+        print("Type: Temperature Sensor")
+
+        if self.connection:
+            print("Room Temperature:", self.temperature, "°C")
+        else:
+            print("Room Temperature: [Unavailable]")    

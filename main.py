@@ -1,20 +1,41 @@
 from storage import load_devices
 
-print("CAMPUS DEVICE MONITOR")
-
 devices = load_devices()
 
-print("Total Devices:", len(devices))
 
-for a in devices:
-    a.displayinfo()
+def display_devices():
+    for d in devices:
+        d.displayinfo()
 
-    alerts = a.alertcheck()
+        alerts = d.alertcheck()
 
-    if alerts:
-        for alert in alerts:
-            print("WARNING:", alert)
+        if alerts:
+            for alert in alerts:
+                print("WARNING:", alert)
+        else:
+            print("All systems normal")
+
+    print("================================")
+
+while True:
+    print("\n================================")
+    print("CAMPUS DEVICE MONITOR")
+    print("================================")
+    print("Total Devices:", len(devices))
+
+    print("\n[1] Display all devices")
+    print("[0] Exit")
+
+    choice = input("\n Enter your choice: ")
+
+    if choice == "1":
+       display_devices()
+       input("\nPress Enter to return to the main menu.")
+       print("\n" * 10)
+
+    elif choice == "0":
+        print("Exiting Campus Device Monitor.")
+        break
+
     else:
-        print("All systems normal")
-
-print("================================")
+        print("Invalid choice. Please try again.")
