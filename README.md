@@ -1,5 +1,5 @@
 # UFP0007-M01153063
-Campus Device Monitor (Entry 13)
+Campus Device Monitor (Entry 14)
 
 Uses:
 register and manage campus devices
@@ -14,7 +14,6 @@ alerts that are based on severity
 maybe maintenance history? (if I have time?)
 
 dev status:
-90% complete 
-added in the ability to remove devices 
-UI Changes
+95% complete 
+added in ability to modify devices
 

@@ -146,6 +146,97 @@ def remove_device():
     else:
         print("Device not found.")
 
+def modify_device():
+    print("\n-------------- MODIFY DEVICE --------------")
+
+    device_id = input("Enter Device ID: ").strip()
+    a = find_device(device_id)
+
+    if a is None:
+        print("Device not found.")
+        return
+
+    a.displayinfo()
+
+    print("\n[1] Modify name")
+    print("[2] Modify location")
+    print("[3] Modify connection status")
+    print("[4] Modify readings")
+    print("[0] Cancel")
+
+    choice = input("\nSelect an option: ")
+
+    if choice == "1":
+        name = input("New name: ").strip()
+
+        if name == "":
+            print("Name cannot be empty.")
+            return
+
+        a.name = name
+
+    elif choice == "2":
+        location = input("New location: ").strip()
+
+        if location == "":
+            print("Location cannot be empty.")
+            return
+
+        a.location = location
+
+    elif choice == "3":
+        connection = input("Connect device? (Y/N): ").lower()
+
+        if connection == "y":
+            a.connection = True
+        elif connection == "n":
+            a.connection = False
+        else:
+            print("Invalid input.")
+            return
+
+    elif choice == "4":
+        try:
+            if a.device_type == "computer":
+                usage = int(input("New CPU usage (%): "))
+                temperature = int(input("New CPU temperature (°C): "))
+
+                if not 0 <= usage <= 100:
+                    print("CPU usage must be between 0 and 100.")
+                    return
+
+                a.cpuusage = usage
+                a.cputemp = temperature
+
+            elif a.device_type == "printer":
+                paper = int(input("New paper amount: "))
+                ink = int(input("New ink level (%): "))
+
+                if paper < 0 or not 0 <= ink <= 100:
+                    print("Invalid paper or ink amount.")
+                    return
+
+                a.paper = paper
+                a.ink = ink
+
+            elif a.device_type == "sensor":
+                a.temperature = int(input("New room temperature (°C): "))
+
+        except ValueError:
+            print("Invalid value.")
+            return
+
+    elif choice == "0":
+        print("Modification cancelled.")
+        return
+
+    else:
+        print("Invalid option.")
+        return
+
+    print("\nDevice modified successfully.")
+    a.displayinfo()
+
 while True:
     print("\n----------------------------------")
     print("[CAMPUS DEVICE MONITOR]")
@@ -160,6 +251,7 @@ while True:
     print("[6] Search for a device")
     print("[7] Add a device")
     print("[8] Remove a device")
+    print("[9] Modify a device")
     print("[0] Exit")
 
     choice = input("\n Enter your option: ")
@@ -194,6 +286,10 @@ while True:
 
     elif choice == "8":
         remove_device()
+        input("\nPress Enter to return to the main menu...")
+
+    elif choice == "9":
+        modify_device()
         input("\nPress Enter to return to the main menu...")
 
     elif choice == "0":
