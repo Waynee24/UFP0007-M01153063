@@ -19,6 +19,8 @@ class device:
             alerts.append("Device is offline")
 
         return alerts    
+
+###################################################################################
    
 class computer(device):
     def __init__(self, device_id, name, location, connection, cpu_usage, cpu_temperature):
@@ -56,6 +58,8 @@ class computer(device):
             print("CPU Usage: [Unavailable]")
             print("CPU Temperature: [Unavailable]")
 
+###################################################################################
+
 class printer(device):
     def __init__(self, device_id, name, location, connection, paper, ink):
         super().__init__(device_id, name, location, connection)
@@ -91,6 +95,8 @@ class printer(device):
         else:
             print("Paper Remaining: [Unavailable]")
             print("Ink Level: [Unavailable]")
+
+###################################################################################
 
 class sensor(device):
     def __init__(self, device_id, name, location, connection, temperature):

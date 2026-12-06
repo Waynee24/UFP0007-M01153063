@@ -1,6 +1,8 @@
 import csv
 from device_classes import computer, printer, sensor
 
+###################################################################################
+
 def load_devices():
     devices = []
 
@@ -40,3 +42,43 @@ def load_devices():
             devices.append(a)
 
     return devices
+
+###################################################################################
+
+def save_devices(devices):
+    with open("campus_devices.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+
+        writer.writerow([
+            "device_id", "name", "type", "location",
+            "temperature", "usage", "paper", "ink", "connection"
+        ])
+
+        for a in devices:
+            temperature = ""
+            usage = ""
+            paper = ""
+            ink = ""
+
+            if a.device_type == "computer":
+                temperature = a.cputemp
+                usage = a.cpuusage
+
+            elif a.device_type == "printer":
+                paper = a.paper
+                ink = a.ink
+
+            elif a.device_type == "sensor":
+                temperature = a.temperature
+
+            writer.writerow([
+                a.device_id,
+                a.name,
+                a.device_type,
+                a.location,
+                temperature,
+                usage,
+                paper,
+                ink,
+                a.connection
+            ])

@@ -1,7 +1,13 @@
-from storage import load_devices
+import csv
+from storage import load_devices, save_devices
 from device_classes import computer, printer, sensor
 
-devices = load_devices()
+try:
+    devices = load_devices()
+
+except FileNotFoundError:
+    print("Error: Campus devices CSV file not found.")
+    quit()
 
 
 def display_devices(device_type="all"):
@@ -17,12 +23,14 @@ def display_devices(device_type="all"):
             else:
                 print("All systems normal")
 
-    print("-------------------------------")
+    print("--================================--")
 
 def display_alerts():
     alert_count = 0
 
-    print("\n-------------- [ACTIVE ALERTS] --------------")
+###################################################################################
+
+    print("\n-============- [ACTIVE ALERTS] -============-")
 
     for a in devices:
         alerts = a.alertcheck()
@@ -36,7 +44,7 @@ def display_alerts():
                 print("WARNING:", alert)
                 alert_count += 1
 
-    print("\n--------------------------")
+    print("\n--================================--")
     print("Total Active Alerts:", alert_count)
 
     if alert_count == 0:
@@ -68,8 +76,10 @@ def search_device():
     else:
         print("Device not found.")
 
+###################################################################################
+
 def add_device():
-    print("\n-------------- [ADD DEVICE] --------------")
+    print("\n-============- [ADD DEVICE] -============-")
 
     print("[1] Computer")
     print("[2] Printer")
@@ -91,8 +101,12 @@ def add_device():
         print("Device ID already exists.")
         return
 
-    name = input("Device Name: ")
-    location = input("Location: ")
+    name = input("Device Name: ").strip()
+    location = input("Location: ").strip()
+
+    if name == "" or location == "":
+        print("Name and location cannot be empty.")
+        return
 
     connection = True
 
@@ -104,6 +118,14 @@ def add_device():
             b = computer(device_id, name, location,
                          connection, usage, temperature)
 
+            if not 0 <= usage <= 100:
+             print("CPU usage must be between 0 and 100.")
+             return
+
+            if not 0 <= temperature <= 120:
+             print("Invalid CPU temperature.")
+             return
+        
         elif device_type == "2":
             paper = int(input("Paper Remaining: "))
             ink = int(input("Ink Level (%): "))
@@ -111,11 +133,24 @@ def add_device():
             b = printer(device_id, name, location,
                         connection, paper, ink)
 
+            if paper < 0:
+               print("Paper amount cannot be negative.")
+               return
+
+            if not 0 <= ink <= 100:
+               print("Ink level must be between 0 and 100.")
+               return    
+
         elif device_type == "3":
             temperature = int(input("Room Temperature (°C): "))
 
             b = sensor(device_id, name, location,
                        connection, temperature)
+
+        if not -20 <= temperature <= 60:
+             print("Invalid room temperature.")
+             return
+            
 
     except ValueError:
         print("Invalid value.")
@@ -125,8 +160,10 @@ def add_device():
 
     print("\nDevice added successfully.")
 
+###################################################################################
+
 def remove_device():
-    print("\n--------------REMOVE DEVICE --------------")
+    print("\n-============- REMOVE DEVICE -============-")
 
     device_id = input("Enter Device ID: ").strip()
 
@@ -146,8 +183,10 @@ def remove_device():
     else:
         print("Device not found.")
 
+###################################################################################
+
 def modify_device():
-    print("\n-------------- MODIFY DEVICE --------------")
+    print("\n-============- MODIFY DEVICE -============-")
 
     device_id = input("Enter Device ID: ").strip()
     a = find_device(device_id)
@@ -237,10 +276,12 @@ def modify_device():
     print("\nDevice modified successfully.")
     a.displayinfo()
 
+###################################################################################
+
 while True:
-    print("\n----------------------------------")
+    print("\n-===============================-")
     print("[CAMPUS DEVICE MONITOR]")
-    print("----------------------------------")
+    print("-===============================-")
     print("Total Devices:", len(devices))
 
     print("\n[1] Display all devices")
@@ -252,50 +293,62 @@ while True:
     print("[7] Add a device")
     print("[8] Remove a device")
     print("[9] Modify a device")
-    print("[0] Exit")
+    print("[0] Save and exit")
 
     choice = input("\n Enter your option: ")
 
     if choice == "1":
        display_devices("all")
-       input("\nPress Enter to return to the main menu...")
+       input("\nPress Enter to return to the main menu.")
 
     elif choice == "2":
         display_devices("computer")
-        input("\nPress Enter to return to the main menu...")
+        input("\nPress Enter to return to the main menu.")
 
     elif choice == "3":
         display_devices("printer")
-        input("\nPress Enter to return to the main menu...")
+        input("\nPress Enter to return to the main menu.")
 
     elif choice == "4":
         display_devices("sensor")
-        input("\nPress Enter to return to the main menu...")
+        input("\nPress Enter to return to the main menu.")
 
     elif choice == "5":
         display_alerts()
-        input("\nPress Enter to return to the main menu...")
+        input("\nPress Enter to return to the main menu.")
 
     elif choice == "6":
         search_device()
-        input("\nPress Enter to return to the main menu...")
+        input("\nPress Enter to return to the main menu.")
 
     elif choice == "7":
         add_device()
-        input("\nPress Enter to return to the main menu...")
+        input("\nPress Enter to return to the main menu.")
 
     elif choice == "8":
         remove_device()
-        input("\nPress Enter to return to the main menu...")
+        input("\nPress Enter to return to the main menu.")
 
     elif choice == "9":
         modify_device()
-        input("\nPress Enter to return to the main menu...")
+        input("\nPress Enter to return to the main menu.")
 
     elif choice == "0":
-        print("Exiting Campus Device Monitor...")
-        break
+        confirm = input("\nDo you want to save your changes? (Y/N): ").strip().lower()
+
+        if confirm == "y":
+            save_devices(devices)
+            print("All changes saved successfully.")
+            print("Exiting Campus Device Monitor.")
+            break
+
+        elif confirm == "n":
+              print("Exiting without saving.")
+              break
+
+        else:
+            print("Invalid input. Returning to main menu.")
 
     else:
-        print("Invalid choice. Please try again...")
+        print("Invalid choice. Please try again.")
 
